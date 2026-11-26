@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>IFT359 — Labo IO & Task (Dés 3D)</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, sans-serif;
+        background: #0f172a;
+        color: #f8fafc;
+        display: flex;
+        height: 100vh;
+        overflow: hidden;
+      }
+      #controls {
+        width: 380px;
+        background: #1e293b;
+        border-right: 1px solid #334155;
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        overflow-y: auto;
+      }
+      h3 {
+        margin: 0.75rem 0 0.25rem;
+        font-size: 0.95rem;
+        color: #94a3b8;
+      }
+      button {
+        background: #334155;
+        color: #f8fafc;
+        border: 1px solid #475569;
+        border-radius: 6px;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.85rem;
+        text-align: left;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #475569;
+      }
+      #output {
+        flex: 1;
+        margin: 0;
+        background: #090d16;
+        border: 1px solid #334155;
+        border-radius: 6px;
+        padding: 0.75rem;
+        font-family: monospace;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        overflow-y: auto;
+        white-space: pre-wrap;
+      }
+      #dice-box {
+        flex: 1;
+        height: 100%;
+      }
+      #dice-box canvas {
+        width: 100%;
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="controls">
+      <h3>Partie 1 — IO (Math.random)</h3>
+      <button id="btn-io-d6">1.1 lancerDe(6)</button>
+      <button id="btn-io-mod">1.2 lancerAvecModificateur(20, 5)</button>
+      <button id="btn-io-paire">1.3 lancerPaire(6)</button>
+      <button id="btn-io-plusieurs">1.4 lancerPlusieurs(4, 6)</button>
+      <button id="btn-io-explosif">1.5 lancerDeExplosif(6)</button>
+
+      <h3>Partie 2 — Task (Dés 3D)</h3>
+      <button id="btn-task-notation">2.1 lancerNotation3D("2d6")</button>
+      <button id="btn-task-somme">2.2 lancerSomme3D("3d8")</button>
+      <button id="btn-task-avantage">2.3 lancerAvantage3D(20)</button>
+      <button id="btn-task-carac">2.4 lancerCaracteristique3D()</button>
+      <button id="btn-task-perso">2.4 genererPersonnage3D()</button>
+
+      <h3>Résultats</h3>
+      <pre id="output">Initialisation de la table 3D...</pre>
+    </div>
+
+    <div id="dice-box"></div>
+
+    <script type="module" src="/src/web.ts"></script>
+  </body>
+</html>
